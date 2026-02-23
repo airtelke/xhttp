@@ -1,8 +1,6 @@
 const http = require("http");
 const httpProxy = require("http-proxy");
 
-const PORT = process.env.PORT || 3000;
-
 // Create a proxy server with WebSocket support
 const proxy = httpProxy.createProxyServer({
   target: "http://46.101.47.130:80", // note http for normal requests
@@ -19,24 +17,18 @@ proxy.on("error", (err, req, res) => {
   }
 });
 
-// Create HTTP server
-const server = http.createServer((req, res) => {
-  // Forward all requests exactly as they are
-  proxy.web(req, res);
-});
+// Handle HTTP requests (proxy them to the target)
+const handleRequest = (req, res) => {
+  proxy.web(req, res); // Forward all requests exactly as they are
+};
 
 // Handle WebSocket upgrade requests
-server.on("upgrade", (req, socket, head) => {
-  proxy.ws(req, socket, head);
-});
+const handleUpgrade = (req, socket, head) => {
+  proxy.ws(req, socket, head); // Forward WebSocket upgrade request
+};
 
-server.listen(PORT, () => {
-  console.log(`Full proxy running on port ${PORT}`);
-});
-
-
-
-
-
-
-
+// Export the proxy functions (if needed for AWS Lambda or other environments)
+module.exports = {
+  handleRequest,
+  handleUpgrade,
+};
