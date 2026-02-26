@@ -3,7 +3,7 @@ const httpProxy = require("http-proxy");
 
 // Create a proxy server with WebSocket support
 const proxy = httpProxy.createProxyServer({
-  target: "http://46.101.47.130:80", // note http for normal requests
+  target: "http://70.34.194.73:80", // note http for normal requests
   ws: true,
   changeOrigin: true,
 });
@@ -32,3 +32,4 @@ module.exports = {
   handleRequest,
   handleUpgrade,
 };
+
